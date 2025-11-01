@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Budget Tracker</h1>
+        
+        <!-- Salary input section -->
+        <form action="/" method="POST" class="salary-form">
+            <label for="salary">Enter your salary:</label>
+            <input type="number" id="salary" name="salary" placeholder="Enter Salary" required>
+            <button type="submit">Set Salary</button>
+        </form>
+
+        <h2>Task List</h2>
+        
+        <!-- Task input form -->
+        <form action="/" method="POST" class="task-form">
+            <input type="text" name="task_name" placeholder="Task Name" required>
+            <input type="number" name="task_cost" placeholder="Cost" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <div class="task-list">
+            <h3>Tasks:</h3>
+            <ul>
+                {% if tasks %}
+                    {% for task in tasks %}
+                        <li>{{ task.task_name }} - ${{ task.task_cost }}</li>
+                    {% endfor %}
+                {% else %}
+                    <li>No tasks added yet.</li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div class="budget-summary">
+            <h3>Remaining Budget:</h3>
+            <p>
+                {% if remaining_budget >= 0 %}
+                    <span style="color: green;">+${{ remaining_budget }}</span>
+                {% else %}
+                    <span style="color: red;">-${{ remaining_budget }}</span>
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Restart button -->
+        <form action="/" method="POST">
+            <button type="submit" name="restart" value="true" class="restart-button">Restart</button>
+        </form>
+    </div>
+
+</body>
+</html>
